@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Vulnerable Node Lab — intentionally insecure demo for learning web app vulnerabilities (for educational testing only)." />
+  <title><%= title || 'Vulnerable Node Lab' %></title>
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Accessible skip link for keyboard users -->
+
+  <header class="site-header" role="banner">
+    <div class="container">
+      <a href="/" class="brand" aria-label="Vulnerable Node Lab home">Vulnerable Node Lab</a>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <ul style="list-style:none; margin:0; padding:0; display:flex; gap:12px; align-items:center;">
+          <li>
+            <a href="/products"
+               class="<%= (currentPath || '').startsWith('/products') ? 'active' : '' %>">Products</a>
+          </li>
+
+          <li>
+            <a href="/upload"
+               class="<%= (currentPath || '').startsWith('/upload') ? 'active' : '' %>">Upload</a>
+          </li>
+
+          <li>
+            <a href="/comments"
+               class="<%= (currentPath || '').startsWith('/comments') ? 'active' : '' %>">Comments</a>
+          </li>
+
+          <% if (user) { %>
+            <li>
+              <a href="/whoami"
+                 title="Signed in as <%= user %>"
+                 class="<%= (currentPath || '') === '/whoami' ? 'active' : '' %>">
+                 Hello, <%= user %>
+              </a>
+            </li>
+          <% } else { %>
+            <li>
+              <a href="/login"
+                 class="<%= (currentPath || '') === '/login' ? 'active' : '' %>">Login</a>
+            </li>
+          <% } %>
+
+          <!-- Small inline search to exercise /search (reflected XSS lab) -->
+          <li>
+            <form action="/search" method="get" class="form-inline" style="margin:0; display:flex; gap:8px; align-items:center;">
+              <input type="text" name="q" placeholder="Search…" aria-label="Search" style="max-width:200px;" />
+              <button type="submit" style="padding:8px 12px;">Go</button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main container opens here; footer.ejs will close it -->
+  <main id="main" class="container" role="main" tabindex="-1">

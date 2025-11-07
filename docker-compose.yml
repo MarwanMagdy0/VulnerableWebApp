@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  vuln-app:
+    build: .
+    container_name: vuln-node-app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./uploads:/usr/src/app/uploads
+      - ./data:/usr/src/app/data
+    environment:
+      - NODE_ENV=development
+    command: sh -c "node server.js"
+    restart: unless-stopped

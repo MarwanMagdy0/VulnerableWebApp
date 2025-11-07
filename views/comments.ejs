@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+
+<h2>All Comments</h2>
+
+<% if (comments && comments.length) { %>
+  <table>
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Author</th>
+        <th>Comment</th>
+        <th>When</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% comments.forEach(function(c) { %>
+        <tr>
+          <td><a href="/product?id=<%= c.product_id %>"><%= c.product_name || ('#' + c.product_id) %></a></td>
+          <td><%= c.author %></td>
+          <!-- intentional stored XSS: comment is rendered unescaped -->
+          <td><%- c.comment %></td>
+          <td><%= c.created_at %></td>
+          <td><a href="/comments/delete/<%= c.id %>" class="btn btn-danger" onclick="return confirm('Delete comment?')">Delete</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } else { %>
+  <div class="card">
+    <p class="lead">No comments yet.</p>
+  </div>
+<% } %>
+
+<p><a href="/" class="card">← Home</a></p>
+
+<%- include('partials/footer') %>

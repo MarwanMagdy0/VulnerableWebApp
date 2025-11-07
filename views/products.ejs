@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+
+<h2>Products</h2>
+<ul class="products-list">
+  <% products.forEach(function(p) { %>
+    <li class="product-item">
+      <span><a href="/product?id=<%= p.id %>"><%= p.name %></a></span>
+      <span class="price">$<%= p.price %></span>
+    </li>
+  <% }) %>
+</ul>
+
+<p><a href="/">Home</a></p>
+
+<%- include('partials/footer') %>

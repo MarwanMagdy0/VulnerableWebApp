@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<h2><%= product.name %></h2>
+<p class="muted"><%= product.description %></p>
+<p class="price-big">Price: $<%= product.price %></p>
+
+
+<section class="comments">
+<h3>Comments</h3>
+<% if (comments && comments.length) { %>
+<% comments.forEach(function(c) { %>
+<p><strong><%= c.author %></strong>: <%- c.comment %></p>
+<% }) %>
+<% } else { %>
+<p class="muted">No comments yet.</p>
+<% } %>
+</section>
+
+
+<form action="/comment" method="post" class="form">
+<input type="hidden" name="product_id" value="<%= product.id %>">
+<label>Name: <input name="author"></label>
+<label>Comment: <input name="comment"></label>
+<button type="submit">Post Comment</button>
+</form>
+
+
+<p><a href="/products">Back</a></p>
+<%- include('partials/footer') %>
